@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% load static widget_tweaks %}
+{% block title %}Book Consultation - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block extra_css %}
+<style>
+#calendar-container { height: 500px; background: #f8f9fa; border-radius: 8px; padding: 15px; }
+.time-slot { cursor: pointer; transition: all 0.2s; }
+.time-slot:hover { background: var(--jungle-green-light); }
+.time-slot.selected { background: var(--jungle-green); color: white; }
+.time-slot.unavailable { background: #e9ecef; color: #6c757d; cursor: not-allowed; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Schedule Your Free Consultation</h2>
+            <p>Select a date and time that works for you. All consultations are confidential and obligation-free.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Consultation Details</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" id="consultation-form" class="needs-validation" novalidate>
+                            {% csrf_token %}
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name <span class="text-danger">*</span></label>
+                                    {% render_field form.client_name class="form-control" placeholder="Your full name" required=True %}
+                                    <div class="invalid-feedback">Please provide your full name</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email Address <span class="text-danger">*</span></label>
+                                    {% render_field form.client_email class="form-control" placeholder="your.email@example.com" type="email" required=True %}
+                                    <div class="invalid-feedback">Please provide a valid email</div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Phone Number <span class="text-danger">*</span></label>
+                                    {% render_field form.client_phone class="form-control" placeholder="+254 700 123456" required=True %}
+                                    <div class="invalid-feedback">Please provide your phone number</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Practice Area</label>
+                                    {% render_field form.practice_area class="form-select" %}
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label">Preferred Date <span class="text-danger">*</span></label>
+                                    {% render_field form.date class="form-control" required=True %}
+                                    <div class="form-text">Select a date with available slots (green indicators)</div>
+                                    <div class="invalid-feedback">Please select a date</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Preferred Time <span class="text-danger">*</span></label>
+                                    {% render_field form.time class="form-select" required=True %}
+                                    <div class="form-text">Available times will populate after selecting a date</div>
+                                    <div class="invalid-feedback">Please select a time</div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">Briefly Describe Your Legal Matter <span class="text-danger">*</span></label>
+                                {% render_field form.message class="form-control" rows="4" placeholder="Please provide details about your situation so we can prepare for our consultation..." required=True %}
+                                <div class="form-text">This helps us prepare for your consultation. All information is confidential.</div>
+                                <div class="invalid-feedback">Please describe your legal matter</div>
+                            </div>
+                            
+                            <div class="alert alert-light-primary border-primary border-start border-4 mb-4">
+                                <h5 class="alert-heading mb-2"><i class="fas fa-shield-alt me-2"></i>Confidentiality Guarantee</h5>
+                                <p class="mb-0">All information shared through this form is protected by attorney-client privilege and will only be used to prepare for your consultation.</p>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg py-3">
+                                    <i class="fas fa-calendar-check me-2"></i>Request Consultation
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mt-4">
+                    <div class="card-header bg-info text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-info-circle me-2"></i>What to Expect</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="rounded-circle bg-light-info d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-calendar-check fa-2x text-info"></i>
+                                </div>
+                                <h5 class="fw-bold">Confirmation</h5>
+                                <p class="small text-muted">Receive email/SMS confirmation within 1 business hour</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="rounded-circle bg-light-info d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-user-tie fa-2x text-info"></i>
+                                </div>
+                                <h5 class="fw-bold">Preparation</h5>
+                                <p class="small text-muted">Attorney reviews your case details before meeting</p>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="rounded-circle bg-light-info d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                    <i class="fas fa-comments fa-2x text-info"></i>
+                                </div>
+                                <h5 class="fw-bold">Consultation</h5>
+                                <p class="small text-muted">30-minute confidential discussion of your case</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-success text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-calendar-day me-2"></i>Availability Calendar</h4>
+                    </div>
+                    <div class="card-body p-3">
+                        <div id="calendar-container"></div>
+                        <div class="mt-3">
+                            <button type="button" class="btn btn-outline-primary w-100" data-bs-toggle="modal" data-bs-target="#calendarModal">
+                                <i class="fas fa-expand-arrows-alt me-2"></i>View Full Calendar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-warning text-dark py-3">
+                        <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Important Notes</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Free 30-minute consultations</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Evening appointments available (5-7 PM)</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Virtual consultations via Zoom</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Same-day appointments for urgent matters</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Free parking validation at Milimani Courts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Calendar Modal (already in base.html) -->
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Form validation
+(function() {
+  'use strict'
+  var forms = document.querySelectorAll('.needs-validation')
+  Array.prototype.slice.call(forms)
+    .forEach(function(form) {
+      form.addEventListener('submit', function(event) {
+        if (!form.checkValidity()) {
+          event.preventDefault()
+          event.stopPropagation()
+        }
+        form.classList.add('was-validated')
+      }, false)
+    })
+})()
+
+// Initialize calendar
+document.addEventListener('DOMContentLoaded', function() {
+    var calendarEl = document.getElementById('calendar-container');
+    if (calendarEl) {
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridMonth',
+            headerToolbar: { left: 'prev,next', center: 'title', right: 'today' },
+            events: '/api/calendar-events/',
+            height: 'parent',
+            displayEventTime: false,
+            eventColor: '#29AB87',
+            eventTextColor: 'white',
+            dayMaxEventRows: 2,
+            moreLinkClick: 'popover'
+        });
+        calendar.render();
+    }
+});
+</script>
+{% endblock %}

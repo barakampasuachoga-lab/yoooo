@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Legal Assistant - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>ANANDA Legal Assistant</h2>
+            <p>Your AI-powered guide to legal information and firm services</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-robot me-2"></i>Interactive Legal Assistant</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="standalone-chat" class="chatbot-messages" style="height: 500px; background: #f8f9fa; padding: 20px;">
+                            <div class="message bot-message">
+                                <p>Hello! I'm ANANDA, your legal assistant from M ANANDA & Co. ADVOCATES. I can help answer questions about:</p>
+                                <ul class="mt-2 mb-0 ps-3">
+                                    <li>Our practice areas and services</li>
+                                    <li>Consultation process and fees</li>
+                                    <li>Office hours and location</li>
+                                    <li>General legal procedures</li>
+                                    <li>Scheduling appointments</li>
+                                </ul>
+                                <p class="mt-2 mb-0">How can I assist you today?</p>
+                            </div>
+                        </div>
+                        <div class="chatbot-input p-3" style="border-top: 1px solid #eee;">
+                            <div class="input-group">
+                                <input type="text" id="standalone-input" class="form-control form-control-lg" placeholder="Type your question here...">
+                                <button id="standalone-send" class="btn btn-primary btn-lg px-4">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <small class="form-text text-muted mt-2">For urgent legal matters requiring immediate attention, please call our emergency line: <a href="tel:+254700123456" class="text-danger fw-bold">+254 700 123456</a></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-5 animate-on-scroll">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-light-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                            <i class="fas fa-lightbulb fa-2x text-primary"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-2">Information Only</h4>
+                        <p class="text-muted mb-0">I provide general information only. I am not a substitute for legal advice from a qualified attorney.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-light-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                            <i class="fas fa-user-friends fa-2x text-success"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-2">Human Support</h4>
+                        <p class="text-muted mb-0">For complex matters or personalized advice, schedule a consultation with our attorneys.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="rounded-circle bg-light-info d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+                            <i class="fas fa-shield-alt fa-2x text-info"></i>
+                        </div>
+                        <h4 class="h5 fw-bold mb-2">Confidentiality</h4>
+                        <p class="text-muted mb-0">Conversations are not stored permanently. For sensitive matters, use our secure client portal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card border-0 shadow-sm mt-4 animate-on-scroll">
+            <div class="card-body p-4">
+                <h3 class="h4 fw-bold mb-3"><i class="fas fa-question-circle text-info me-2"></i>Common Questions I Can Answer</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>What are your consultation fees?</li>
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>How do I schedule an appointment?</li>
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>What practice areas do you handle?</li>
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>What are your office hours?</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>Where is your office located?</li>
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>Do you handle emergency cases?</li>
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>What documents should I bring?</li>
+                            <li class="mb-2"><i class="fas fa-chevron-right text-primary me-2"></i>How long does a typical case take?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const chatBox = document.getElementById('standalone-chat');
+    const userInput = document.getElementById('standalone-input');
+    const sendBtn = document.getElementById('standalone-send');
+    
+    function addMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${sender}-message mt-3`;
+        messageDiv.innerHTML = `<p>${text}</p>`;
+        chatBox.appendChild(messageDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+    
+    function getResponse(query) {
+        // Simple rule-based responses for standalone page
+        const responses = {
+            'hours': "Our office hours are Monday to Friday, 8:30 AM to 5:00 PM EAT. Saturday consultations available by appointment from 9:00 AM to 1:00 PM.",
+            'fees': "We offer free initial consultations for most case types. Our fee structures include contingency fees (personal injury), hourly rates (business matters), and flat fees (document preparation). We'll discuss specifics during your consultation.",
+            'location': "We're located at 123 Justice Avenue, 5th Floor, Nairobi, Kenya 00100. We're next to Milimani Law Courts with free parking validation for clients.",
+            'emergency': "For urgent legal matters requiring immediate attention, please call our 24/7 emergency line at +254 700 123456. Do not rely on this chat for emergencies.",
+            'consultation': "You can book a free 30-minute consultation through our website's booking system or by calling our office at +254 20 1234567. Virtual consultations via Zoom are also available.",
+            'practice areas': "We handle cases in: Personal Injury, Family Law, Criminal Defense, Business Law, Immigration, Employment Law, Real Estate, and Civil Litigation. Visit our Practice Areas page for details."
+        };
+        
+        query = query.toLowerCase();
+        for (const [key, response] of Object.entries(responses)) {
+            if (query.includes(key)) {
+                return response;
+            }
+        }
+        return "I specialize in providing information about M ANANDA & Co. ADVOCATES services. For specific legal advice about your situation, I recommend scheduling a consultation with our attorneys. Would you like me to help you book an appointment?";
+    }
+    
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') sendMessage();
+    });
+    
+    function sendMessage() {
+        const query = userInput.value.trim();
+        if (query === '') return;
+        
+        addMessage(query, 'user');
+        userInput.value = '';
+        
+        // Show typing indicator
+        const typingDiv = document.createElement('div');
+        typingDiv.className = 'message bot-message mt-3';
+        typingDiv.innerHTML = '<p><i class="fas fa-spinner fa-spin me-2"></i>Thinking...</p>';
+        chatBox.appendChild(typingDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        
+        // Simulate response delay
+        setTimeout(() => {
+            chatBox.removeChild(typingDiv);
+            const response = getResponse(query);
+            addMessage(response, 'bot');
+            
+            // Special handling for booking
+            if (query.toLowerCase().includes('book') || query.toLowerCase().includes('schedule')) {
+                setTimeout(() => {
+                    addMessage('Would you like me to take you to our booking page now?', 'bot');
+                    const bookBtn = document.createElement('button');
+                    bookBtn.className = 'btn btn-success mt-2';
+                    bookBtn.innerHTML = '<i class="fas fa-calendar-check me-2"></i>Book Consultation';
+                    bookBtn.onclick = () => window.location.href = '{% url "book_consultation" %}';
+                    chatBox.appendChild(bookBtn);
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }, 800);
+            }
+        }, 1000);
+    }
+});
+</script>
+{% endblock %}

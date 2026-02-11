@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ practice_area.name }} - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block extra_css %}
+<style>
+.process-step { position: relative; padding-left: 35px; margin-bottom: 25px; }
+.process-step:before { content: attr(data-step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--jungle-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; }
+.process-step:after { content: ''; position: absolute; left: 13px; top: 28px; width: 2px; height: calc(100% - 28px); background: var(--jungle-green-light); }
+.process-step:last-child:after { display: none; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'services_list' %}">Practice Areas</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ practice_area.name }}</li>
+                    </ol>
+                </nav>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start mb-4">
+                            <div class="flex-shrink-0 me-3 mt-1">
+                                <div class="bg-light-primary rounded-circle d-flex align-items-center justify-content-center" 
+                                     style="width: 60px; height: 60px;">
+                                    <i class="{{ practice_area.icon }} fa-2x text-primary"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h1 class="display-5 fw-bold mb-3">{{ practice_area.name }}</h1>
+                                <p class="lead text-muted">{{ practice_area.description|safe }}</p>
+                            </div>
+                        </div>
+                        
+                        <hr class="my-4">
+                        
+                        <h2 class="h3 fw-bold mb-4"><i class="fas fa-stream text-primary me-2"></i>Our Process</h2>
+                        <div class="process-steps mb-5">
+                            {% for step in practice_area.process_overview|safe|linebreaksbr|splitlines %}
+                            <div class="process-step" data-step="{{ forloop.counter }}">
+                                <h4 class="h5 fw-bold mb-2">Step {{ forloop.counter }}: {{ step|truncatewords:5 }}</h4>
+                                <p>{{ step }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        
+                        <div class="alert alert-light-primary border-primary border-start border-4 rounded-0 mb-4">
+                            <h4 class="alert-heading mb-2"><i class="fas fa-lightbulb text-warning me-2"></i>Important Note</h4>
+                            <p class="mb-0">Every case is unique. During your consultation, we'll develop a customized strategy specific to your situation and goals.</p>
+                        </div>
+                        
+                        {% if faqs %}
+                        <h2 class="h3 fw-bold mb-4 mt-5"><i class="fas fa-question-circle text-info me-2"></i>Frequently Asked Questions</h2>
+                        <div class="accordion" id="faqAccordion">
+                            {% for faq in faqs %}
+                            <div class="accordion-item border-0 mb-2">
+                                <h2 class="accordion-header" id="faqHeading{{ forloop.counter }}">
+                                    <button class="accordion-button bg-light-primary text-dark {% if not forloop.first %}collapsed{% endif %}" 
+                                            type="button" 
+                                            data-bs-toggle="collapse" 
+                                            data-bs-target="#faqCollapse{{ forloop.counter }}" 
+                                            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}" 
+                                            aria-controls="faqCollapse{{ forloop.counter }}">
+                                        {{ faq.question }}
+                                    </button>
+                                </h2>
+                                <div id="faqCollapse{{ forloop.counter }}" 
+                                     class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" 
+                                     aria-labelledby="faqHeading{{ forloop.counter }}" 
+                                     data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body bg-white">
+                                        {{ faq.answer|safe }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if related_cases %}
+                <div class="card border-0 shadow-sm mt-4">
+                    <div class="card-header bg-success text-white py-3">
+                        <h3 class="mb-0"><i class="fas fa-file-contract me-2"></i>Related Case Studies</h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            {% for case in related_cases %}
+                            <a href="{% url 'case_study_detail' case.slug %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1 fw-bold">{{ case.title }}</h5>
+                                    <small class="text-muted">{{ case.date|date:"M Y" }}</small>
+                                </div>
+                                <p class="mb-1 text-muted">{{ case.challenge|truncatewords:15 }}</p>
+                                <span class="badge bg-light-success text-success mt-1">Success Story</span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            
+            <div class="col-lg-4 animate-on-scroll">
+                <div class="sticky-top" style="top: 100px;">
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Free Consultation</h4>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="display-1 fw-bold text-success mb-3">FREE</div>
+                            <p class="lead mb-4">30-minute case evaluation with our legal experts</p>
+                            <ul class="text-start mb-4">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Confidential assessment</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Strategy overview</li>
+                                <li><i class="fas fa-check text-success me-2"></i>No obligation</li>
+                            </ul>
+                            <a href="{% url 'book_consultation' %}" class="btn btn-primary btn-lg w-100 py-3">
+                                <i class="fas fa-calendar-plus me-2"></i>Book Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-info text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>When to Seek Help</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled">
+                                <li class="mb-3"><i class="fas fa-arrow-right text-info me-2"></i> After an accident or injury</li>
+                                <li class="mb-3"><i class="fas fa-arrow-right text-info me-2"></i> When facing criminal charges</li>
+                                <li class="mb-3"><i class="fas fa-arrow-right text-info me-2"></i> During divorce or custody disputes</li>
+                                <li class="mb-3"><i class="fas fa-arrow-right text-info me-2"></i> Before signing business contracts</li>
+                                <li><i class="fas fa-arrow-right text-info me-2"></i> When rights are being violated</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-warning text-dark py-3">
+                            <h4 class="mb-0"><i class="fas fa-phone-alt me-2"></i>Direct Contact</h4>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="mb-3">
+                                <div class="fw-bold fs-5">{{ practice_area.name }} Department</div>
+                                <div class="text-muted">Direct line to our specialists</div>
+                            </div>
+                            <a href="tel:+254201234567" class="btn btn-success btn-lg w-100 py-3 mb-3">
+                                <i class="fas fa-phone me-2"></i>Call Now: +254 20 1234567
+                            </a>
+                            <small class="text-muted d-block mt-2">Office hours: Mon-Fri 8:30AM - 5:00PM EAT</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

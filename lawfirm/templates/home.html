@@ -1,0 +1,212 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}M ANANDA & Co. ADVOCATES - Trusted Legal Representation{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <h1 class="animate-on-scroll">Experienced Legal Advocacy You Can Trust</h1>
+        <p class="animate-on-scroll">M ANANDA & Co. ADVOCATES provides compassionate, skilled legal representation across a wide range of practice areas. Your fight is our fight.</p>
+        <div class="hero-btns">
+            <a href="{% url 'book_consultation' %}" class="btn btn-success btn-lg px-5 py-3">
+                <i class="fas fa-calendar-check me-2"></i>Free Consultation
+            </a>
+            <a href="#services" class="btn btn-outline-light btn-lg px-5 py-3">
+                <i class="fas fa-briefcase me-2"></i>Our Services
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section" id="services">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Our Practice Areas</h2>
+            <p>We provide expert legal representation across multiple disciplines with a client-centered approach</p>
+        </div>
+        
+        <div class="row">
+            {% for area in practice_areas|slice:":6" %}
+            <div class="col-md-4 col-sm-6 mb-4 animate-on-scroll">
+                <div class="card service-card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="card-icon mx-auto mb-3">
+                            <i class="{{ area.icon }} fa-2x"></i>
+                        </div>
+                        <h3 class="card-title h5">{{ area.name }}</h3>
+                        <p class="card-text">{{ area.description|truncatewords:15 }}</p>
+                        <a href="{% url 'service_detail' area.slug %}" class="btn btn-sm btn-outline-primary mt-2">
+                            Learn More <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4 animate-on-scroll">
+            <a href="{% url 'services_list' %}" class="btn btn-primary btn-lg px-5">
+                View All Practice Areas <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Attorney Section -->
+<section class="section attorney-profile">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Meet Our Attorney</h2>
+            <p>Dedicated legal professional with a proven track record of success</p>
+        </div>
+        
+        <div class="row align-items-center">
+            <div class="col-lg-5 text-center mb-4 mb-lg-0 animate-on-scroll">
+                <img src="{% if attorney.photo %}{{ attorney.photo.url }}{% else %}{% static 'images/attorney.jpg' %}{% endif %}" 
+                     alt="Attorney M Ananda" 
+                     class="attorney-img img-fluid shadow-lg">
+            </div>
+            <div class="col-lg-7 animate-on-scroll">
+                <h2 class="mb-4">{{ attorney.user.get_full_name }}</h2>
+                <p class="lead mb-4">{{ attorney.bio|truncatewords:30 }}</p>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <ul class="expertise-list">
+                            <li><strong>{{ attorney.years_experience }}+ Years</strong> Experience</li>
+                            <li><strong>Education:</strong> {{ attorney.education|truncatewords:8 }}</li>
+                            <li><strong>Admitted:</strong> {{ attorney.bar_admission }}</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="expertise-list">
+                            {% for expertise in attorney.get_expertise_list|slice:":4" %}
+                            <li>{{ expertise }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                
+                <a href="{% url 'attorney_profile' %}" class="btn btn-primary btn-lg px-5">
+                    Full Profile <i class="fas fa-user-graduate ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Client Success Stories</h2>
+            <p>Hear from clients who have achieved favorable outcomes with our representation</p>
+        </div>
+        
+        <div class="row">
+            {% for testimonial in testimonials %}
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p>{{ testimonial.testimonial|truncatewords:25 }}</p>
+                    </div>
+                    <div class="testimonial-client">
+                        <div class="client-info">
+                            <h5>{{ testimonial.client_name }}</h5>
+                            <p>{{ testimonial.case_type }}</p>
+                        </div>
+                        <div class="rating">
+                            {% for i in "12345"|make_list %}
+                                <i class="fas fa-star{% if forloop.counter > testimonial.rating %}-empty{% endif %}"></i>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4 animate-on-scroll">
+            <a href="{% url 'testimonials_list' %}" class="btn btn-outline-primary btn-lg px-5">
+                More Success Stories <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Section -->
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Legal Insights & Resources</h2>
+            <p>Stay informed with our latest articles on important legal topics</p>
+        </div>
+        
+        <div class="row">
+            {% for post in latest_blog %}
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card blog-card h-100 border-0 shadow-sm">
+                    {% if post.featured_image %}
+                    <img src="{{ post.featured_image.url }}" class="card-img-top" alt="{{ post.title }}">
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar me-1"></i> {{ post.published_date|date:"M d, Y" }}</span>
+                            <span><i class="far fa-folder me-1"></i> {{ post.categories.first.name|default:"Legal Insights" }}</span>
+                        </div>
+                        <h3 class="card-title h5">{{ post.title }}</h3>
+                        <p class="card-text">{{ post.excerpt|default:post.content|truncatewords:20 }}</p>
+                        <a href="{% url 'blog_detail' post.slug %}" class="btn btn-sm btn-primary">
+                            Read Article <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4 animate-on-scroll">
+            <a href="{% url 'blog_list' %}" class="btn btn-outline-secondary btn-lg px-5">
+                View All Articles <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="section client-portal-bg">
+    <div class="container">
+        <h2 class="display-4 fw-bold mb-4 animate-on-scroll">Your Legal Journey Starts Here</h2>
+        <p class="lead mb-5 animate-on-scroll">Schedule your free consultation today and take the first step toward resolving your legal matter with confidence.</p>
+        <div class="d-flex justify-content-center animate-on-scroll">
+            <a href="{% url 'book_consultation' %}" class="btn btn-light btn-lg px-5 py-3 me-3">
+                <i class="fas fa-calendar-check me-2"></i>Book Free Consultation
+            </a>
+            <a href="{% url 'contact' %}" class="btn btn-outline-light btn-lg px-5 py-3">
+                <i class="fas fa-envelope me-2"></i>Contact Us
+            </a>
+        </div>
+        
+        <div class="portal-cards">
+            <div class="portal-card">
+                <i class="fas fa-user-shield fa-3x mb-3"></i>
+                <h4>Confidential</h4>
+                <p>Your information is always protected and secure</p>
+            </div>
+            <div class="portal-card">
+                <i class="fas fa-handshake fa-3x mb-3"></i>
+                <h4>Compassionate</h4>
+                <p>We treat every client with dignity and respect</p>
+            </div>
+            <div class="portal-card">
+                <i class="fas fa-gavel fa-3x mb-3"></i>
+                <h4>Experienced</h4>
+                <p>Proven track record of successful case outcomes</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

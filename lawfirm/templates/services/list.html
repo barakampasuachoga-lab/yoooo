@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Practice Areas - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Our Practice Areas</h2>
+            <p>Comprehensive legal services tailored to your specific needs with transparent processes</p>
+        </div>
+
+        <div class="row mb-5">
+            {% for area in practice_areas %}
+            <div class="col-md-6 col-lg-4 mb-4 animate-on-scroll">
+                <div class="card service-card h-100 border-0 shadow-sm hover-lift">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-start">
+                            <div class="flex-shrink-0 me-3 mt-1">
+                                <div class="bg-light-primary rounded-circle d-flex align-items-center justify-content-center" 
+                                     style="width: 50px; height: 50px;">
+                                    <i class="{{ area.icon }} fa-lg text-primary"></i>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h3 class="h4 mb-2">{{ area.name }}</h3>
+                                <p class="text-muted mb-3">{{ area.description|truncatewords:20 }}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href="{% url 'service_detail' area.slug %}" class="btn btn-sm btn-outline-primary">
+                                        Learn More <i class="fas fa-arrow-right ms-1"></i>
+                                    </a>
+                                    <span class="badge bg-light-primary text-primary fw-normal">Expert Representation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center animate-on-scroll">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <h3 class="h2 fw-bold mb-3">Not Sure Which Service You Need?</h3>
+                        <p class="lead mb-4">Our attorneys can help determine the right practice area for your situation during a free consultation.</p>
+                        <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                            <a href="{% url 'book_consultation' %}" class="btn btn-primary btn-lg px-5 py-3">
+                                <i class="fas fa-calendar-check me-2"></i>Free Consultation
+                            </a>
+                            <a href="{% url 'contact' %}" class="btn btn-outline-secondary btn-lg px-5 py-3">
+                                <i class="fas fa-comments me-2"></i>Ask a Question
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Why Choose Our Legal Services?</h2>
+            <p>What sets M ANANDA & Co. ADVOCATES apart from other law firms</p>
+        </div>
+        
+        <div class="row text-center">
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="py-4">
+                    <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <i class="fas fa-user-friends fa-2x text-white"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-3">Client-Focused Approach</h4>
+                    <p class="text-muted">We prioritize your goals and keep you informed at every stage of your case with regular updates</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="py-4">
+                    <div class="rounded-circle bg-success d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <i class="fas fa-trophy fa-2x text-white"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-3">Proven Results</h4>
+                    <p class="text-muted">Over 90% success rate in favorable outcomes across multiple practice areas since 2010</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="py-4">
+                    <div class="rounded-circle bg-info d-inline-flex align-items-center justify-content-center mb-4" 
+                         style="width: 80px; height: 80px;">
+                        <i class="fas fa-hand-holding-usd fa-2x text-white"></i>
+                    </div>
+                    <h4 class="h5 fw-bold mb-3">Transparent Pricing</h4>
+                    <p class="text-muted">Clear fee structures with no hidden costs. Contingency options available for personal injury cases</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

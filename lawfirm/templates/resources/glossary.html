@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Legal Glossary - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Legal Glossary</h2>
+            <p>Understanding legal terminology is the first step toward informed decision-making</p>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <!-- Search and Filter -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                                    <input type="text" id="glossarySearch" class="form-control" placeholder="Search legal terms...">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <select id="letterFilter" class="form-select">
+                                    <option value="">All Letters</option>
+                                    {% for letter in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'|make_list %}
+                                    <option value="{{ letter }}">{{ letter }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Glossary Terms -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-book me-2"></i>Legal Terms Dictionary</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="glossaryResults">
+                            {% for term in page_obj %}
+                            <div class="glossary-item border-bottom p-4" data-letter="{{ term.term|first|upper }}" data-term="{{ term.term|lower }}">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <h3 class="h5 fw-bold mb-2 text-navy">{{ term.term }}</h3>
+                                        <div class="glossary-definition">
+                                            {{ term.definition|safe }}
+                                        </div>
+                                        {% if term.related_terms.exists %}
+                                        <div class="mt-3">
+                                            <small class="text-muted me-2">Related terms:</small>
+                                            {% for related in term.related_terms.all|slice:":3" %}
+                                            <a href="#" class="badge bg-light-primary text-primary text-decoration-none py-1 px-2 me-1" data-term="{{ related.term|lower }}">
+                                                {{ related.term }}
+                                            </a>
+                                            {% endfor %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-shrink-0 ms-3">
+                                        <button class="btn btn-sm btn-outline-primary glossary-toggle" data-bs-toggle="collapse" data-bs-target="#def-{{ forloop.counter }}">
+                                            <i class="fas fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="p-5 text-center text-muted">
+                                <i class="fas fa-book-open fa-3x mb-3 opacity-25"></i>
+                                <p class="lead">No legal terms found. Try a different search or filter.</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pagination -->
+                {% if page_obj.has_other_pages %}
+                <nav aria-label="Glossary pagination" class="mt-4 animate-on-scroll">
+                    <ul class="pagination justify-content-center">
+                        {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                        {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&laquo;</span>
+                        </li>
+                        {% endif %}
+                        
+                        {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% elif num > page_obj.number|add:-3 and num < page_obj.number|add:3 %}
+                        <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                        {% endfor %}
+                        
+                        {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                        {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">&raquo;</span>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+                {% endif %}
+            </div>
+            
+            <div class="col-lg-4 animate-on-scroll">
+                <!-- Quick Links -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-info text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-link me-2"></i>Quick Links</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <a href="#A" class="text-decoration-none text-dark d-block py-2 letter-link">
+                                    <strong>A</strong> - Terms starting with A
+                                </a>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="#B" class="text-decoration-none text-dark d-block py-2 letter-link">
+                                    <strong>B</strong> - Terms starting with B
+                                </a>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="#C" class="text-decoration-none text-dark d-block py-2 letter-link">
+                                    <strong>C</strong> - Terms starting with C
+                                </a>
+                            </li>
+                            <li class="list-group-item">
+                                <a href="#" class="text-decoration-none text-dark d-block py-2">
+                                    <strong>...</strong> - View all letters
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Popular Terms -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-success text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-fire me-2"></i>Commonly Searched</h4>
+                    </div>
+                    <div class="card-body p-3">
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Affidavit</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Bail</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Contract</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Damages</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Evidence</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Felony</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Guardian</a>
+                            <a href="#" class="badge bg-light-success text-success py-2 px-3 rounded-pill text-decoration-none">Hearsay</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Need Help Section -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-warning text-dark py-3">
+                        <h4 class="mb-0"><i class="fas fa-question-circle me-2"></i>Need Clarification?</h4>
+                    </div>
+                    <div class="card-body p-4 text-center">
+                        <i class="fas fa-user-tie fa-3x text-warning mb-3 opacity-50"></i>
+                        <h5 class="fw-bold mb-2">Talk to an Attorney</h5>
+                        <p class="small text-muted mb-3">Legal terms can be confusing. Our attorneys can explain how they apply to your specific situation.</p>
+                        <a href="{% url 'book_consultation' %}" class="btn btn-warning w-100 py-2">
+                            <i class="fas fa-calendar-check me-2"></i>Schedule Consultation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row justify-content-center mt-5 animate-on-scroll">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5 text-center">
+                        <h3 class="h2 fw-bold mb-3">Understanding Your Legal Rights</h3>
+                        <p class="lead mb-4">Knowledge is power. Understanding legal terminology helps you make informed decisions about your case.</p>
+                        <div class="alert alert-light-primary border-primary border-start border-4 mb-4">
+                            <p class="mb-0"><strong>Disclaimer:</strong> This glossary provides general definitions only and does not constitute legal advice. For interpretation specific to your situation, consult with a qualified attorney.</p>
+                        </div>
+                        <a href="{% url 'contact' %}" class="btn btn-primary btn-lg px-5">
+                            <i class="fas fa-comments me-2"></i>Contact Our Legal Team
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Legal Resource Categories</h2>
+            <p>Explore our comprehensive legal education materials</p>
+        </div>
+        
+        <div class="row text-center">
+            <div class="col-md-3 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm py-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-light-primary d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                            <i class="fas fa-book fa-2x text-primary"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-2">Legal Glossary</h5>
+                    <p class="text-muted small mb-3">Comprehensive dictionary of legal terms</p>
+                    <a href="{% url 'glossary' %}" class="btn btn-sm btn-outline-primary">Browse Terms</a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm py-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-light-info d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                            <i class="fas fa-newspaper fa-2x text-info"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-2">Legal Blog</h5>
+                    <p class="text-muted small mb-3">Expert articles on legal topics</p>
+                    <a href="{% url 'blog_list' %}" class="btn btn-sm btn-outline-info">Read Articles</a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm py-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-light-success d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                            <i class="fas fa-file-contract fa-2x text-success"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-2">Case Studies</h5>
+                    <p class="text-muted small mb-3">Real-world legal examples</p>
+                    <a href="{% url 'testimonials_list' %}" class="btn btn-sm btn-outline-success">View Cases</a>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm py-4">
+                    <div class="mb-3">
+                        <div class="rounded-circle bg-light-warning d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                            <i class="fas fa-question-circle fa-2x text-warning"></i>
+                        </div>
+                    </div>
+                    <h5 class="fw-bold mb-2">FAQs</h5>
+                    <p class="text-muted small mb-3">Answers to common questions</p>
+                    <a href="{% url 'services_list' %}" class="btn btn-sm btn-outline-warning">View FAQs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('glossarySearch');
+    const letterFilter = document.getElementById('letterFilter');
+    const glossaryItems = document.querySelectorAll('.glossary-item');
+    const relatedBadges = document.querySelectorAll('.badge[data-term]');
+    
+    // Search functionality
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase().trim();
+        const selectedLetter = letterFilter.value;
+        
+        glossaryItems.forEach(item => {
+            const term = item.dataset.term;
+            const definition = item.querySelector('.glossary-definition').textContent.toLowerCase();
+            const matchesSearch = searchTerm === '' || term.includes(searchTerm) || definition.includes(searchTerm);
+            const matchesLetter = selectedLetter === '' || item.dataset.letter === selectedLetter;
+            
+            item.style.display = (matchesSearch && matchesLetter) ? 'block' : 'none';
+        });
+    });
+    
+    // Letter filter functionality
+    letterFilter.addEventListener('change', function() {
+        const selectedLetter = this.value;
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        glossaryItems.forEach(item => {
+            const term = item.dataset.term;
+            const definition = item.querySelector('.glossary-definition').textContent.toLowerCase();
+            const matchesSearch = searchTerm === '' || term.includes(searchTerm) || definition.includes(searchTerm);
+            const matchesLetter = selectedLetter === '' || item.dataset.letter === selectedLetter;
+            
+            item.style.display = (matchesSearch && matchesLetter) ? 'block' : 'none';
+        });
+    });
+    
+    // Related term click functionality
+    relatedBadges.forEach(badge => {
+        badge.addEventListener('click', function(e) {
+            e.preventDefault();
+            const term = this.dataset.term;
+            searchInput.value = term;
+            searchInput.dispatchEvent(new Event('input'));
+            
+            // Scroll to results
+            document.getElementById('glossaryResults').scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+    
+    // Letter link functionality
+    document.querySelectorAll('.letter-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const letter = this.querySelector('strong').textContent;
+            letterFilter.value = letter;
+            letterFilter.dispatchEvent(new Event('change'));
+        });
+    });
+    
+    // Toggle button rotation
+    document.querySelectorAll('.glossary-toggle').forEach(button => {
+        button.addEventListener('click', function() {
+            const icon = this.querySelector('i');
+            if (icon.classList.contains('fa-plus')) {
+                icon.classList.replace('fa-plus', 'fa-minus');
+            } else {
+                icon.classList.replace('fa-minus', 'fa-plus');
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

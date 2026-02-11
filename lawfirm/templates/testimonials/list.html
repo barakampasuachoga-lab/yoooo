@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Client Success Stories - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block extra_css %}
+<style>
+.testimonial-card { position: relative; padding: 30px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+.testimonial-card:before { content: '\201C'; position: absolute; top: 15px; left: 20px; font-size: 5rem; color: var(--jungle-green-light); font-family: Georgia, serif; line-height: 1; opacity: 0.3; }
+.testimonial-content { position: relative; z-index: 1; margin-top: 20px; font-style: italic; }
+.testimonial-client { display: flex; align-items: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; }
+.rating i { color: #ffc107; }
+.case-study-card { border-left: 4px solid var(--jungle-green); transition: all 0.3s; }
+.case-study-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); border-left-color: var(--navy-blue); }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Client Success Stories</h2>
+            <p>Real results from real clients. Hear from those who have achieved favorable outcomes with our representation</p>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <!-- Testimonials Grid -->
+                <div class="row">
+                    {% for testimonial in testimonials %}
+                    <div class="col-md-6 mb-4">
+                        <div class="testimonial-card bg-white">
+                            <div class="testimonial-content">
+                                <p class="mb-0">{{ testimonial.testimonial|truncatewords:35 }}</p>
+                            </div>
+                            <div class="testimonial-client">
+                                <div class="client-info me-3">
+                                    <h5 class="fw-bold text-navy mb-1">{{ testimonial.client_name }}</h5>
+                                    <p class="text-muted mb-0 small">{{ testimonial.case_type }}</p>
+                                    <div class="rating mt-1">
+                                        {% for i in "12345"|make_list %}
+                                            <i class="fas fa-star{% if forloop.counter > testimonial.rating %}-empty{% endif %}"></i>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="ms-auto">
+                                    <span class="badge bg-light-primary text-primary">{{ testimonial.date|date:"M Y" }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="alert alert-info text-center">
+                            <i class="fas fa-info-circle fa-2x mb-3"></i>
+                            <p class="mb-0">No testimonials available at this time.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="col-lg-4 animate-on-scroll">
+                <!-- Statistics Card -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4 text-center">
+                        <div class="display-1 fw-bold text-success mb-2">95%</div>
+                        <h5 class="fw-bold mb-3">Success Rate</h5>
+                        <p class="text-muted mb-0">Our clients achieve favorable outcomes in their legal matters</p>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4 text-center">
+                        <div class="display-1 fw-bold text-primary mb-2">500+</div>
+                        <h5 class="fw-bold mb-3">Cases Handled</h5>
+                        <p class="text-muted mb-0">Successfully resolved since our founding in 2010</p>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4 text-center">
+                        <div class="display-1 fw-bold text-info mb-2">12+</div>
+                        <h5 class="fw-bold mb-3">Years Experience</h5>
+                        <p class="text-muted mb-0">Providing exceptional legal representation to clients</p>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-warning text-dark py-3">
+                        <h4 class="mb-0"><i class="fas fa-shield-alt me-2"></i>Your Success Matters</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="mb-0"><strong>Every case is unique.</strong> While past results don't guarantee future outcomes, our proven track record demonstrates our commitment to achieving the best possible results for each client.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Featured Case Studies</h2>
+            <p>Detailed analyses of successful legal strategies and outcomes</p>
+        </div>
+        
+        <div class="row">
+            {% for case in case_studies %}
+            <div class="col-md-6 mb-4 animate-on-scroll">
+                <div class="card case-study-card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <span class="badge bg-light-success text-success">{{ case.practice_area.name }}</span>
+                            <span class="badge bg-light-primary text-primary">{{ case.date|date:"M Y" }}</span>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">
+                            <a href="{% url 'case_study_detail' case.slug %}" class="text-decoration-none text-navy">
+                                {{ case.title }}
+                            </a>
+                        </h3>
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted mb-2"><i class="fas fa-exclamation-triangle text-warning me-2"></i>The Challenge</h6>
+                            <p class="small text-muted mb-0">{{ case.challenge|truncatewords:15 }}</p>
+                        </div>
+                        <div class="mb-3">
+                            <h6 class="fw-bold text-muted mb-2"><i class="fas fa-check-circle text-success me-2"></i>The Outcome</h6>
+                            <p class="small text-muted mb-0">{{ case.outcome|truncatewords:12 }}</p>
+                        </div>
+                        <a href="{% url 'case_study_detail' case.slug %}" class="btn btn-sm btn-outline-primary mt-2">
+                            Read Full Case Study <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle fa-2x mb-3"></i>
+                    <p class="mb-0">No case studies available at this time.</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4 animate-on-scroll">
+            <a href="{% url 'contact' %}" class="btn btn-primary btn-lg px-5">
+                <i class="fas fa-comments me-2"></i>Discuss Your Case
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Practice Area Success Rates</h2>
+            <p>Our performance across different legal disciplines</p>
+        </div>
+        
+        <div class="row">
+            {% for area in practice_areas|slice:":6" %}
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-light-primary d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                                <i class="{{ area.icon }} fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold mb-2">{{ area.name }}</h4>
+                        <div class="progress mb-3" style="height: 10px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 92%" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <p class="fw-bold text-success mb-1">92% Success Rate</p>
+                        <p class="text-muted small mb-0">{{ area.description|truncatewords:8 }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section client-portal-bg">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center animate-on-scroll">
+                <h2 class="display-4 fw-bold mb-4">Ready to Achieve Your Legal Goals?</h2>
+                <p class="lead mb-5">Join hundreds of satisfied clients who have successfully resolved their legal matters with our expert representation</p>
+                <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+                    <a href="{% url 'book_consultation' %}" class="btn btn-light btn-lg px-5 py-3">
+                        <i class="fas fa-calendar-check me-2"></i>Free Consultation
+                    </a>
+                    <a href="{% url 'attorney_profile' %}" class="btn btn-outline-light btn-lg px-5 py-3">
+                        <i class="fas fa-user-graduate me-2"></i>Meet Our Attorney
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

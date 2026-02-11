@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ case_study.title }} - Case Study - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block extra_css %}
+<style>
+.case-section { padding: 30px; border-radius: 8px; margin-bottom: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); position: relative; }
+.case-section:before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.challenge-section:before { background: linear-gradient(to bottom, #ffc107, #ff8c00); }
+.solution-section:before { background: linear-gradient(to bottom, #29AB87, #1a7a5e); }
+.outcome-section:before { background: linear-gradient(to bottom, #28a745, #1e7e34); }
+.key-takeaway { background: linear-gradient(135deg, var(--jungle-green-light) 0%, rgba(41, 171, 135, 0.1) 100%); border-left: 4px solid var(--jungle-green); }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <nav aria-label="breadcrumb" class="mb-4">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'testimonials_list' %}">Success Stories</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ case_study.title }}</li>
+                    </ol>
+                </nav>
+                
+                <article class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <!-- Header -->
+                        <div class="d-flex justify-content-between align-items-start mb-4 pb-3 border-bottom">
+                            <div>
+                                <span class="badge bg-light-primary text-primary mb-2">{{ case_study.practice_area.name }}</span>
+                                <h1 class="display-5 fw-bold mb-2">{{ case_study.title }}</h1>
+                                <p class="text-muted mb-0">
+                                    <i class="far fa-calendar me-2"></i>{{ case_study.date|date:"F d, Y" }} | 
+                                    <i class="fas fa-user-secret me-2"></i>{{ case_study.client_anonymized }}
+                                </p>
+                            </div>
+                            <div class="ms-3">
+                                <button class="btn btn-outline-primary" onclick="window.print()">
+                                    <i class="fas fa-print me-1"></i>Print Case Study
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- The Challenge -->
+                        <div class="case-section challenge-section bg-white">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle bg-warning d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-exclamation-triangle fa-lg text-white"></i>
+                                </div>
+                                <h2 class="h3 fw-bold mb-0 text-warning">The Challenge</h2>
+                            </div>
+                            <div class="case-content">
+                                {{ case_study.challenge|safe }}
+                            </div>
+                        </div>
+                        
+                        <!-- The Solution -->
+                        <div class="case-section solution-section bg-white">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-lightbulb fa-lg text-white"></i>
+                                </div>
+                                <h2 class="h3 fw-bold mb-0 text-primary">Our Strategy</h2>
+                            </div>
+                            <div class="case-content">
+                                {{ case_study.solution|safe }}
+                            </div>
+                        </div>
+                        
+                        <!-- The Outcome -->
+                        <div class="case-section outcome-section bg-white">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rounded-circle bg-success d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
+                                    <i class="fas fa-trophy fa-lg text-white"></i>
+                                </div>
+                                <h2 class="h3 fw-bold mb-0 text-success">The Outcome</h2>
+                            </div>
+                            <div class="case-content">
+                                {{ case_study.outcome|safe }}
+                            </div>
+                        </div>
+                        
+                        <!-- Key Takeaways -->
+                        <div class="card key-takeaway border-0 mb-4">
+                            <div class="card-body p-4">
+                                <h3 class="h4 fw-bold mb-3">
+                                    <i class="fas fa-star text-warning me-2"></i>Key Takeaways
+                                </h3>
+                                <ul class="mb-0">
+                                    <li>Early legal intervention can significantly impact case outcomes</li>
+                                    <li>Thorough preparation and evidence gathering are critical to success</li>
+                                    <li>Experienced legal representation makes a substantial difference</li>
+                                    <li>Every case requires a customized strategy based on unique circumstances</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Related Case Studies -->
+                        {% if related_cases %}
+                        <div class="mb-4">
+                            <h3 class="h4 fw-bold mb-4 pb-2 border-bottom">
+                                <i class="fas fa-link text-primary me-2"></i>Related Case Studies
+                            </h3>
+                            <div class="row">
+                                {% for related in related_cases %}
+                                <div class="col-md-6 mb-3">
+                                    <div class="card h-100 border-0 shadow-sm">
+                                        <div class="card-body p-3">
+                                            <span class="badge bg-light-primary text-primary mb-2">{{ related.practice_area.name }}</span>
+                                            <h5 class="card-title h6 mb-2">
+                                                <a href="{% url 'case_study_detail' related.slug %}" class="text-decoration-none text-dark fw-bold">
+                                                    {{ related.title }}
+                                                </a>
+                                            </h5>
+                                            <p class="card-text small text-muted mb-0">{{ related.outcome|truncatewords:10 }}</p>
+                                            <small class="text-muted d-block mt-2">
+                                                <i class="far fa-calendar me-1"></i>{{ related.date|date:"M Y" }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Disclaimer -->
+                        <div class="alert alert-light-warning border-warning border-start border-4">
+                            <h5 class="alert-heading fw-bold mb-2"><i class="fas fa-exclamation-triangle me-2"></i>Important Disclaimer</h5>
+                            <p class="mb-0">This case study describes a specific matter with unique facts and circumstances. Past results do not guarantee similar outcomes in future cases. Each legal situation requires individual analysis and strategy development. Contact us for a consultation to discuss your specific case.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <div class="col-lg-4 animate-on-scroll">
+                <div class="sticky-top" style="top: 100px;">
+                    <!-- Case Summary Card -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-primary text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-file-alt me-2"></i>Case Summary</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-3">
+                                    <strong>Practice Area:</strong><br>
+                                    <span class="text-primary">{{ case_study.practice_area.name }}</span>
+                                </li>
+                                <li class="mb-3">
+                                    <strong>Date:</strong><br>
+                                    <span class="text-muted">{{ case_study.date|date:"F d, Y" }}</span>
+                                </li>
+                                <li class="mb-3">
+                                    <strong>Client Type:</strong><br>
+                                    <span class="text-muted">{{ case_study.client_anonymized }}</span>
+                                </li>
+                                <li>
+                                    <strong>Case Status:</strong><br>
+                                    <span class="badge bg-success">Successfully Resolved</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Consultation CTA -->
+                    <div class="card border-0 shadow-sm mb-4">
+                        <div class="card-header bg-success text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Free Consultation</h4>
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <div class="display-1 fw-bold text-success mb-3">FREE</div>
+                            <p class="lead mb-4">30-minute case evaluation</p>
+                            <ul class="text-start mb-4 small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Confidential assessment</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Strategy discussion</li>
+                                <li><i class="fas fa-check text-success me-2"></i>No obligation</li>
+                            </ul>
+                            <a href="{% url 'book_consultation' %}" class="btn btn-success btn-lg w-100 py-3">
+                                <i class="fas fa-calendar-plus me-2"></i>Book Now
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- More Case Studies -->
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-header bg-info text-white py-3">
+                            <h4 class="mb-0"><i class="fas fa-briefcase me-2"></i>More Success Stories</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <ul class="list-group list-group-flush">
+                                {% for study in case_studies|slice:":5" %}
+                                <li class="list-group-item">
+                                    <a href="{% url 'case_study_detail' study.slug %}" class="text-decoration-none text-dark d-block py-2">
+                                        <div class="small text-muted mb-1">
+                                            <i class="fas fa-balance-scale me-1"></i>{{ study.practice_area.name }}
+                                        </div>
+                                        <strong>{{ study.title|truncatewords:6 }}</strong>
+                                    </a>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Explore Our Practice Areas</h2>
+            <p>Learn how we can help with your specific legal needs</p>
+        </div>
+        
+        <div class="row">
+            {% for area in practice_areas|slice:":6" %}
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-light-primary d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                                <i class="{{ area.icon }} fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold mb-2">{{ area.name }}</h4>
+                        <p class="text-muted small mb-3">{{ area.description|truncatewords:10 }}</p>
+                        <a href="{% url 'service_detail' area.slug %}" class="btn btn-sm btn-outline-primary">
+                            Learn More <i class="fas fa-arrow-right ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

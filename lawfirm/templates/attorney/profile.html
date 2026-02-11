@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Attorney Profile - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block content %}
+<section class="section bg-light">
+    <div class="container">
+        <div class="section-title animate-on-scroll">
+            <h2>Meet Our Lead Attorney</h2>
+            <p>Dedicated legal advocacy with over {{ attorney.years_experience }} years of experience</p>
+        </div>
+
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-4 text-center mb-4 mb-lg-0 animate-on-scroll">
+                <div class="position-relative d-inline-block">
+                    <img src="{% if attorney.photo %}{{ attorney.photo.url }}{% else %}{% static 'images/attorney.jpg' %}{% endif %}" 
+                         alt="{{ attorney.user.get_full_name }}" 
+                         class="img-fluid rounded-circle shadow-lg border-4 border-white"
+                         style="max-width: 350px;">
+                    <div class="position-absolute bottom-0 end-0 bg-success text-white rounded-circle p-2">
+                        <i class="fas fa-check fa-lg"></i>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <h3 class="h2 fw-bold">{{ attorney.user.get_full_name }}</h3>
+                    <p class="lead text-primary mb-3">Lead Attorney & Founder</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <a href="#" class="btn btn-outline-primary rounded-circle"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="btn btn-outline-primary rounded-circle"><i class="fas fa-file-alt"></i></a>
+                        <a href="#" class="btn btn-outline-primary rounded-circle"><i class="fas fa-graduation-cap"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8 animate-on-scroll">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        {{ attorney.bio|safe }}
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h5 class="fw-bold text-navy"><i class="fas fa-graduation-cap me-2 text-primary"></i>Education</h5>
+                                    <p class="mb-0">{{ attorney.education|safe }}</p>
+                                </div>
+                                <div class="mb-3">
+                                    <h5 class="fw-bold text-navy"><i class="fas fa-certificate me-2 text-primary"></i>Bar Admission</h5>
+                                    <p class="mb-0">{{ attorney.bar_admission }}</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <h5 class="fw-bold text-navy"><i class="fas fa-trophy me-2 text-primary"></i>Professional Recognition</h5>
+                                    <ul class="mb-0 ps-3">
+                                        <li>Top 40 Under 40 Lawyers in Kenya (2023)</li>
+                                        <li>Best Civil Litigator - Nairobi Law Society (2021)</li>
+                                        <li>Pro Bono Advocate of the Year (2019)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title mt-5 animate-on-scroll">
+            <h2>Areas of Expertise</h2>
+            <p>Specialized knowledge across critical legal domains</p>
+        </div>
+        
+        <div class="row">
+            {% for expertise in attorney.get_expertise_list %}
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-light-primary d-inline-flex align-items-center justify-content-center" 
+                                 style="width: 70px; height: 70px;">
+                                <i class="fas fa-gavel fa-2x text-primary"></i>
+                            </div>
+                        </div>
+                        <h4 class="h5 fw-bold">{{ expertise }}</h4>
+                        <p class="text-muted mb-0">Comprehensive legal representation with proven results in complex cases</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-lg-8 animate-on-scroll">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-quote-left me-2"></i>Attorney's Philosophy</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <blockquote class="blockquote mb-0">
+                            <p class="fs-5 fst-italic">"Every client deserves not just legal representation, but a dedicated advocate who understands their unique circumstances. I believe justice is achieved through meticulous preparation, compassionate communication, and unwavering commitment to my clients' best interests. Your victory is my professional purpose."</p>
+                            <footer class="blockquote-footer mt-3 mb-0">— {{ attorney.user.get_full_name }}, Founder</footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-success text-white py-3">
+                        <h4 class="mb-0"><i class="fas fa-calendar-check me-2"></i>Schedule Consultation</h4>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-center p-4 text-center">
+                        <div class="display-1 fw-bold text-success mb-3">FREE</div>
+                        <p class="lead mb-4">Initial case evaluation with Attorney Ananda</p>
+                        <ul class="text-start mb-4">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>30-minute confidential consultation</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Case assessment & strategy overview</li>
+                            <li><i class="fas fa-check text-success me-2"></i>No obligation to retain services</li>
+                        </ul>
+                        <a href="{% url 'book_consultation' %}" class="btn btn-primary btn-lg w-100 py-3">
+                            <i class="fas fa-calendar-plus me-2"></i>Book Your Session
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

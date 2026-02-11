@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Client Portal - M ANANDA & Co. ADVOCATES{% endblock %}
+
+{% block content %}
+<div class="section">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h1 class="display-4 fw-bold">Welcome, {{ user.get_full_name|default:user.username }}!</h1>
+                <p class="lead text-muted">Access your case information, communicate with your attorney, and manage your appointments</p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="{% url 'client_logout' %}" class="btn btn-outline-danger px-4 py-2">
+                    <i class="fas fa-sign-out-alt me-2"></i>Logout
+                </a>
+            </div>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-briefcase fa-2x"></i>
+                            </div>
+                        </div>
+                        <h3 class="display-3 fw-bold text-primary mb-1">{{ cases.count }}</h3>
+                        <h5 class="card-title">Active Cases</h5>
+                        <p class="text-muted">View case details and updates</p>
+                        <a href="#" class="btn btn-sm btn-outline-primary">View All Cases</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-success text-white d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-calendar-check fa-2x"></i>
+                            </div>
+                        </div>
+                        <h3 class="display-3 fw-bold text-success mb-1">{{ upcoming_appointments.count }}</h3>
+                        <h5 class="card-title">Upcoming Appointments</h5>
+                        <p class="text-muted">View and manage your consultations</p>
+                        <a href="{% url 'book_consultation' %}" class="btn btn-sm btn-outline-success">Schedule New</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <div class="rounded-circle bg-info text-white d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                <i class="fas fa-envelope fa-2x"></i>
+                            </div>
+                        </div>
+                        <h3 class="display-3 fw-bold text-info mb-1">{{ unread_count }}</h3>
+                        <h5 class="card-title">New Messages</h5>
+                        <p class="text-muted">Communicate securely with your attorney</p>
+                        <a href="#" class="btn btn-sm btn-outline-info">View Messages</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-8 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white py-3 px-4">
+                        <h4 class="mb-0"><i class="fas fa-briefcase me-2 text-primary"></i>My Cases</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if cases %}
+                        <div class="list-group list-group-flush">
+                            {% for case in cases %}
+                            <a href="{% url 'case_detail' case.pk %}" class="list-group-item list-group-item-action">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h5 class="mb-1 fw-bold">{{ case.case_number }}: {{ case.title }}</h5>
+                                    <small class="text-muted">{{ case.created_date|date:"M d, Y" }}</small>
+                                </div>
+                                <p class="mb-1 text-muted">{{ case.description|truncatewords:15 }}</p>
+                                <span class="badge bg-{{ case.status|slice:":1" }}-{{ case.status }}">
+                                    {% if case.status == 'open' %}bg-secondary
+                                    {% elif case.status == 'in_progress' %}bg-primary
+                                    {% elif case.status == 'pending' %}bg-warning
+                                    {% elif case.status == 'closed' %}bg-secondary
+                                    {% elif case.status == 'won' %}bg-success
+                                    {% elif case.status == 'lost' %}bg-danger
+                                    {% endif %}">
+                                    {{ case.get_status_display }}
+                                </span>
+                            </a>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="p-4 text-center text-muted">
+                            <i class="fas fa-folder-open fa-3x mb-3"></i>
+                            <p class="lead">No active cases found</p>
+                            <a href="{% url 'contact' %}" class="btn btn-primary">Contact us to start a new case</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 mb-4 animate-on-scroll">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white py-3 px-4">
+                        <h4 class="mb-0"><i class="fas fa-calendar-alt me-2 text-success"></i>Upcoming Appointments</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        {% if upcoming_appointments %}
+                        <div class="list-group list-group-flush">
+                            {% for appt in upcoming_appointments %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1 fw-bold">{{ appt.date|date:"l, M d" }}</h6>
+                                    <small class="text-muted">{{ appt.time|date:"g:i A" }}</small>
+                                </div>
+                                <p class="mb-1">
+                                    <i class="fas fa-user me-1 text-primary"></i>{{ appt.client_name }}
+                                </p>
+                                <p class="mb-1 text-muted">
+                                    <i class="fas fa-handshake me-1"></i>{{ appt.practice_area.name|default:"Consultation" }}
+                                </p>
+                                <span class="badge bg-{{ appt.status }}">{% if appt.status == 'confirmed' %}Confirmed{% else %}Pending{% endif %}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <div class="p-4 text-center text-muted">
+                            <i class="fas fa-calendar-times fa-3x mb-3"></i>
+                            <p class="lead">No upcoming appointments</p>
+                            <a href="{% url 'book_consultation' %}" class="btn btn-success">Schedule Consultation</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-12 animate-on-scroll">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3 px-4">
+                        <h4 class="mb-0"><i class="fas fa-lightbulb me-2 text-warning"></i>Important Information</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4 border-end">
+                                <h5><i class="fas fa-shield-alt me-2 text-primary"></i>Confidentiality Notice</h5>
+                                <p class="small">All communications through this portal are encrypted and confidential. Do not share sensitive information via unsecured channels.</p>
+                            </div>
+                            <div class="col-md-4 border-end">
+                                <h5><i class="fas fa-clock me-2 text-success"></i>Response Time</h5>
+                                <p class="small">Our attorneys typically respond to portal messages within 1-2 business days. For urgent matters, please call our office directly.</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h5><i class="fas fa-file-alt me-2 text-info"></i>Document Sharing</h5>
+                                <p class="small">You can upload documents related to your case through the case detail page. All files are securely stored and accessible only to your legal team.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
